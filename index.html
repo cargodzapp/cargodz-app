@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CARGODZ – Télécharger l'application</title>
+<meta name="description" content="CARGODZ : la plateforme numérique du transport routier de marchandises en Algérie. Téléchargez l'application Android.">
+<link rel="icon" href="logo.webp">
+<style>
+  :root { --bg:#0a0d16; --card:#141925; --line:#262c3a; --gold:#e2b864; --gold2:#f3d58f; --txt:#eef0f4; --mut:#9aa3b5; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { min-height:100vh; font-family:"Segoe UI",Roboto,system-ui,sans-serif; color:var(--txt);
+    background:radial-gradient(900px 600px at 80% 10%,#2a2112 0%,transparent 60%),radial-gradient(700px 500px at 0% 100%,#121a2c 0%,transparent 60%),var(--bg);
+    display:flex; align-items:center; justify-content:center; padding:32px 16px; }
+  main { width:100%; max-width:520px; text-align:center; }
+  .logo { width:120px; height:120px; border-radius:28px; box-shadow:0 0 60px #e2b86433,0 20px 40px #000a; }
+  h1 { font-size:44px; font-weight:800; letter-spacing:1px; margin-top:22px;
+    background:linear-gradient(180deg,var(--gold2),var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub { color:#d6d9e0; font-size:18px; line-height:1.5; margin-top:8px; }
+  .btn { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:30px; padding:18px 22px; border-radius:16px;
+    background:linear-gradient(135deg,var(--gold2),var(--gold)); color:#141821; font-size:20px; font-weight:800; text-decoration:none;
+    box-shadow:0 10px 30px #e2b86440; }
+  .btn:active { transform:scale(.98); }
+  .btn svg { width:26px; height:26px; }
+  .size { font-size:14px; color:var(--mut); margin-top:8px; }
+  .alt { display:inline-block; margin-top:16px; color:var(--gold2); font-size:15px; }
+  .card { margin-top:32px; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:22px; text-align:left; }
+  .card h2 { font-size:17px; color:var(--gold); margin-bottom:12px; }
+  ol { padding-left:22px; color:#d6d9e0; font-size:15px; line-height:1.7; }
+  .qr { display:none; margin-top:32px; }
+  .qr p { color:var(--mut); font-size:14px; margin-bottom:12px; }
+  .qr canvas, .qr img { background:#fff; padding:12px; border-radius:16px; }
+  footer { margin-top:28px; color:#5d6577; font-size:13px; }
+  @media (min-width:800px) { .qr { display:block; } }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="logo.webp" alt="CARGODZ">
+  <h1>CARGODZ</h1>
+  <p class="sub">La plateforme numérique du transport routier de marchandises en Algérie.</p>
+
+  <a class="btn" href="https://github.com/cargodzapp/cargodz-app/releases/latest/download/CargoDZ.apk">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+    Télécharger pour Android
+  </a>
+  <div class="size">Version 1.0.0 · 38 Mo</div>
+  <a class="alt" href="https://github.com/cargodzapp/cargodz-app/releases/latest/download/CargoDZ-ancien-telephone.apk">Ancien téléphone ? Télécharger cette version (34 Mo)</a>
+
+  <div class="qr">
+    <p>Sur ordinateur ? Scannez avec votre téléphone :</p>
+    <div id="qr"></div>
+  </div>
+
+  <div class="card">
+    <h2>Installation</h2>
+    <ol>
+      <li>Touchez <b>Télécharger pour Android</b>.</li>
+      <li>Ouvrez le fichier téléchargé.</li>
+      <li>Si Android le demande, autorisez l'installation depuis cette source.</li>
+      <li>Touchez <b>Installer</b>, puis ouvrez <b>CARGODZ</b>.</li>
+    </ol>
+  </div>
+
+  <footer>© CARGODZ</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+  try {
+    var q = qrcode(0, 'M');
+    q.addData(location.href.split('#')[0]);
+    q.make();
+    document.getElementById('qr').innerHTML = q.createImgTag(6, 0);
+  } catch (e) { document.querySelector('.qr').style.display = 'none'; }
+</script>
+</body>
+</html>
